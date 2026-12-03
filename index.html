@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>From the first egg</title>
+<meta name="description" content="A fan-made endless zoom through the creation myth of the Pokémon world, drawn live in wax crayon and ballpoint pen. Every stroke is code.">
+<meta name="theme-color" content="#211D1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<h1 class="unseen">From the first egg: a fan-made endless zoom through the creation of the Pokémon world</h1>
+<canvas id="zoom" tabindex="0" role="img" aria-label="A crayon and ballpoint drawing that zooms forever from the first egg to a grassy route today."></canvas>
+<p id="scene" class="unseen" role="status" aria-live="polite"></p>
+<p id="lore"></p>
+<div id="tag">
+  <p id="when">Scroll to travel through time</p>
+  <button type="button" id="pause" class="icon" aria-pressed="false" aria-label="Pause">
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14M17 5v14"/></svg>
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>
+  </button>
+  <button type="button" id="sound" class="icon" aria-pressed="false" aria-label="Turn sound on">
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+  </button>
+  <button type="button" id="text" class="icon" aria-pressed="true" aria-label="Hide the story text">
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15v10h-8l-4 3.5V16h-3z"/><path d="M8 9.7h8M8 12.5h5.5"/></svg>
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6h15v10h-8l-4 3.5V16h-3z"/><path d="M4 20L20 4"/></svg>
+  </button>
+</div>
+<p id="sorry" hidden>This drawing needs WebGL 2, which this browser does not have turned on.</p>
+<noscript><p class="plain">This drawing is made by JavaScript as you watch, so it needs JavaScript turned on.</p></noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

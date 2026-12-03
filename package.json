@@ -1,0 +1,10 @@
+{
+  "name": "first-egg",
+  "private": true,
+  "type": "module",
+  "description": "A fan-made endless zoom through the creation of the Pokémon world, drawn live in wax crayon and ballpoint.",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "shot": "node tools/shot.mjs"
+  }
+}
