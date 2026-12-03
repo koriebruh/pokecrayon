@@ -14,7 +14,7 @@ const GROUND = 252
 const IRON = '#2A2630'
 const ROCK = '#4E4A66'
 const PALE = '#8A84A0'
-const PAO = { x: -203, y: LEDGE, s: 0.82 }
+const PAO = { x: -238, y: LEDGE, s: 0.7 }
 const CHI = { x: 184, y: -100, s: 0.78, flip: true }
 const WO = { x: -196, y: GROUND, s: 0.95 }
 const TING = { x: 200, y: GROUND, s: 0.8, flip: true }
@@ -140,7 +140,7 @@ export default {
     for (const [x, y, color, lean] of [[-352, LEDGE + 2, U.yellow, -0.15], [-150, LEDGE + 2, U.yellow, 0.1], [352, LEDGE + 2, U.blue, 0.12], [152, LEDGE + 2, U.blue, -0.1], [-368, GROUND + 14, U.purple, -0.12], [-96, GROUND + 22, U.purple, 0.14], [372, GROUND + 14, U.green, 0.1], [58, GROUND + 24, U.green, -0.14], [-30, GROUND + 44, U.yellow, 0.06], [34, GROUND + 50, U.blue, -0.05], [-210, 372, U.green, 0.1], [-90, 440, U.blue, -0.12], [70, 400, U.purple, 0.08], [214, 356, U.yellow, -0.1], [-250, 500, U.yellow, 0.05], [180, 500, U.green, -0.06]]) stake(k, x, y, color, lean)
     chain(k, [-170, 330], [-20, 350], 8)
     chain(k, [40, 470], [150, 440], 8)
-    for (const [x, w] of [[WO.x, 96], [TING.x, 100], [PAO.x, 84]]) k.scribble(ellipse(x, (x === PAO.x ? LEDGE : GROUND) + 5, w, 8, 14), { color: '#16141C', w: 6, p: 1, angle: 2, register: 0.2 })
+    for (const [x, w] of [[WO.x, 96], [TING.x, 100], [PAO.x, 66]]) k.scribble(ellipse(x, (x === PAO.x ? LEDGE : GROUND) + 5, w, 8, 14), { color: '#16141C', w: 6, p: 1, angle: 2, register: 0.2 })
     S.portal()
     ringVeil(S, 'door', AT, BR, ['#6F7C86', C.stone, C.ivory])
     const v = S.layer('seal', { rho: 1, veil: true, undraw: [0.08, 0.34] })
@@ -166,7 +166,7 @@ export default {
       rig.set('root', { sx: 1 + 0.02 * Math.sin(t * 1.2), tx: 3 * Math.sin(t * 0.6) })
       rig.set('head', { rot: 0.1 * Math.sin(t * 0.9) })
     })
-    actor(S, 'ting', TING, tingLu, [['head', 56, -96]], (t, rig) => {
+    actor(S, 'ting', TING, tingLu, [['head', 70, -150]], (t, rig) => {
       rig.set('root', { sy: 1 + 0.012 * Math.sin(t * 1.3) })
       rig.set('head', { rot: 0.05 * Math.sin(t * 0.8), ty: 2 * Math.sin(t * 0.8 + 1) })
     })
@@ -218,7 +218,7 @@ export default {
       }
       for (let i = 0; i < 3; i++) {
         const u = (t * 0.25 + i / 3) % 1
-        q.wax(arc(TING.x - 96, GROUND - 46, 8 + u * 22, 2.2, 4.1, 6), { color: C.stone, w: 3, p: 0.8 * (1 - u), hand: 0.2, seed: 140 + i })
+        q.wax(arc(TING.x - 124, GROUND - 50, 8 + u * 22, 2.2, 4.1, 6), { color: C.stone, w: 3, p: 0.8 * (1 - u), hand: 0.2, seed: 140 + i })
       }
     })
     const fr = S.layer('front', { rho: 1.35 })

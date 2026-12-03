@@ -193,6 +193,11 @@ export function createSound(moods) {
       const t = ac.currentTime
       for (const [name, v] of voices) v.out.gain.setTargetAtTime((want.get(name) ?? 0) * (paused ? 0.4 : 1), t, 0.5)
       const lead = MOODS[w > 0.5 ? b : a]
+      if (clock.scene !== undefined && clock.scene !== j) {
+        burst('bandpass', 300, t, 0.9, 0.3, 2600)
+        tone('sine', 220, 660, t + 0.05, 0.7, 0.12)
+      }
+      clock.scene = j
       if (paused) return
       if (t > clock.sfx) {
         if (clock.sfx) FX[lead.sfx[clock.n++ % lead.sfx.length]](t + 0.02)

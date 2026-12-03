@@ -4,22 +4,23 @@ import { ellipse, arc } from '../engine/geom.js'
 import { bands } from '../kit/paint.js'
 import { roundHole, ringVeil, ringRim, twinkles } from '../kit/space.js'
 import { part } from '../kit/mon.js'
-import { silvally, magearna, marshadow, zeraora, meltan, melmetal, Y } from '../kit/mon-alolamyth.js'
+import { silvally, typeNull, magearna, marshadow, zeraora, meltan, melmetal, Y } from '../kit/mon-alolamyth.js'
 
 const AT = [0, -110]
 const BR = 116
 const hole = roundHole(AT, BR, 'alolamyth')
 const FLOOR = 150
-const FEET = 306
-const Z = 0.58
+const FEET = 312
 const WALL = '#34465F'
 const WALL2 = '#415878'
 const TILE = '#7397A8'
-const SIL = { x: -210, y: FEET, s: Z }
-const MAR = { x: -66, y: FEET + 6, s: Z }
-const MEL = { x: 12, y: FEET + 8, s: 0.7 }
-const MAG = { x: 108, y: FEET, s: Z }
-const ZER = { x: 236, y: FEET, s: Z, flip: true }
+const BACK = 256
+const SIL = { x: -153, y: BACK, s: 0.72, flip: true }
+const NUL = { x: 140, y: BACK, s: 0.72 }
+const MAR = { x: -140, y: FEET, s: 0.66 }
+const MEL = { x: 204, y: FEET + 4, s: 0.8 }
+const MAG = { x: -48, y: FEET, s: 0.66 }
+const ZER = { x: 54, y: FEET, s: 0.66, flip: true }
 const TUBES = [[-430, 0], [-560, 1], [-700, 2], [430, 3], [560, 4], [700, 5]]
 const GLINT = [[-140, -196, 12], [96, -240, 10], [284, -106, 9], [-256, -112, 9], [-150, -40, 8], [262, -92, 8]]
 const marBob = (t) => -9 * Math.abs(Math.sin(t * 3.2))
@@ -51,7 +52,7 @@ export default {
   ma: 0,
   ratio: 6,
   center: [0, 18],
-  alt: 'A dim laboratory lined with green specimen tubes. A giant of liquid silver rises from a pool on the floor, its head a golden hex nut with one dark round eye. In front of it stand a gray-white chimera with a tall crest and a fin tail, a small shadow imp with a green flame, a tiny silver blob with a nut for a head, a round metal girl in a pink bell skirt with a gem on her chest, and a yellow cat crackling with blue lightning.',
+  alt: 'A dim laboratory lined with green specimen tubes. A giant of liquid silver rises from a pool on the floor, its head a golden hex nut with one dark round eye. In front of it stand a gray-white chimera with a tall crest and a fin tail, its twin with its head locked in a heavy brown helmet with an axe-blade crest, a small shadow imp with a green flame, a tiny silver blob with a nut for a head, a round metal girl in a pink bell skirt with a gem on her chest, and a yellow cat crackling with blue lightning.',
   portal: { at: AT, hole },
   build(S) {
     const k = S.layer('lab', { rho: 1 })
@@ -80,35 +81,36 @@ export default {
     k.scribble(ellipse(-30, 192, 220, 14, 20), { color: C.ivory, w: 7, p: 0.8, angle: 0, register: 0.3 })
     k.ellipse(0, 196, 320, 31, { ink: 'night', w: 2.4, p: 0.5, n: 40 })
     melmetal(k, AT, BR)
-    for (const [P, rx] of [[SIL, 100], [MAR, 34], [MEL, 28], [MAG, 50], [ZER, 56]]) k.scribble(ellipse(P.x, P.y + 4, rx, 8, 14), { color: '#3F5E70', w: 6, p: 1, angle: 2, register: 0.2 })
+    for (const [P, rx] of [[SIL, 110], [NUL, 110], [MAR, 38], [MEL, 26], [MAG, 54], [ZER, 60]]) k.scribble(ellipse(P.x, P.y + 4, rx, 8, 14), { color: '#3F5E70', w: 6, p: 1, angle: 2, register: 0.2 })
     S.portal()
     const veil = ringVeil(S, 'eye', AT, BR, [Y.steel, '#3A3D4A', C.black])
     veil.wax(arc(AT[0], AT[1], 78, 3.5, 4.5, 8), { color: C.ivory, w: 14, p: 1, hand: 0.6 })
     veil.scribble(ellipse(AT[0] + 44, AT[1] + 40, 12, 10, 10), { color: C.ivory, w: 6, p: 1, register: 0 })
     ringRim(S, 'eyerim', AT, BR, Y.nutD, { ink: 'night' })
     actor(S, 'silvally', SIL, silvally, (t, rig) => rig.set('root', { ty: 1.8 * Math.sin(t * 1.3), rot: 0.014 * Math.sin(t * 0.9) }))
-    actor(S, 'marshadow', MAR, marshadow, (t, rig) => rig.set('root', { ty: marBob(t), rot: 0.05 * Math.sin(t * 3.2) }))
+    actor(S, 'typenull', NUL, typeNull, (t, rig) => rig.set('root', { ty: 1.6 * Math.sin(t * 1.1 + 2), rot: 0.012 * Math.sin(t * 0.8 + 1) }))
     actor(S, 'meltan', MEL, meltan, (t, rig) => rig.set('root', { ty: -5 * Math.abs(Math.sin(t * 2.1 + 1)), rot: 0.12 * Math.sin(t * 2.1 + 1) }))
+    actor(S, 'marshadow', MAR, marshadow, (t, rig) => rig.set('root', { ty: marBob(t), rot: 0.05 * Math.sin(t * 3.2) }))
     actor(S, 'magearna', MAG, magearna, (t, rig) => rig.set('root', { ty: magBob(t), rot: 0.05 * Math.sin(t * 1.4 + 0.8) }))
     actor(S, 'zeraora', ZER, zeraora, (t, rig) => rig.set('root', { ty: 2 * Math.sin(t * 2.6), rot: 0.02 * Math.sin(t * 2.6 + 1) }))
     S.live('life', { rho: 1.03 }, (q, t) => {
       const mx = MAR.x
-      const my = MAR.y - 186 * Z + marBob(t)
+      const my = MAR.y - 186 * MAR.s + marBob(t)
       for (let i = 0; i < 3; i++) {
         const a = Math.sin(t * 5 + i * 2.1)
         const h = (22 + 8 * Math.sin(t * 7 + i)) * (i === 1 ? 1.3 : 1)
         q.wax([[mx + (i - 1) * 9, my + 12], [mx + (i - 1) * 9 + a * 5, my - h * 0.5], [mx + (i - 1) * 6 - a * 4, my - h]], { color: i === 1 ? '#B8F0A0' : Y.flame, w: 5, p: 1.1, hand: 0.5, seed: i })
       }
       const u = 0.5 + 0.5 * Math.sin(t * 2.4)
-      q.ellipse(MAG.x, MAG.y - 144 * Z + magBob(t), 9 + 7 * u, 9 + 7 * u, { ink: 'white', w: 2.2, p: 1 - u * 0.7, seed: 10 })
+      q.ellipse(MAG.x, MAG.y - 144 * MAG.s + magBob(t), 9 + 7 * u, 9 + 7 * u, { ink: 'white', w: 2.2, p: 1 - u * 0.7, seed: 10 })
       const frame = Math.floor(t * 6)
       for (let i = 0; i < 4; i++) {
         const F = rng('myth-zap', i, frame)
         if (F() < 0.35) continue
         const a = F() * 6.28
-        const r = 46 + F() * 22
+        const r = 52 + F() * 26
         const x = ZER.x + Math.cos(a) * r
-        const y = ZER.y - 66 + Math.sin(a) * r * 1.1
+        const y = ZER.y - 76 + Math.sin(a) * r * 1.1
         q.pen([[x, y], [x + 8, y - 9], [x + 2, y - 11], [x + 11, y - 22]], { color: Y.bolt, body: 1, w: 2.8, p: 1, hand: 0, seed: 20 + i })
       }
       for (let i = 0; i < 12; i++) {

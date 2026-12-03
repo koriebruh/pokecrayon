@@ -80,11 +80,11 @@ export function chienPao(k, b = still) {
     k.wax(pts, { color: c, w: 8, p: 1.15, hand: 0.4 })
   }
   b('tail', () => {
-    const t = [[-58, -52], [-84, -54], [-100, -78], [-94, -112], [-76, -126]]
+    const t = [[-58, -52], [-74, -62], [-78, -88], [-70, -114], [-54, -128]]
     k.wax(t, { color: U.snow, w: 15, p: 1.15, hand: 0.5 })
     k.wax(t, { color: U.snow, w: 11, p: 1.15, hand: 0.5 })
     k.wax(t.slice(2), { color: U.ice, w: 6, p: 1, hand: 0.5 })
-    part(k, [[-86, -122], [-68, -144], [-66, -118]], U.ice, { raw: true, w: 4, ...N })
+    part(k, [[-64, -124], [-46, -146], [-44, -120]], U.ice, { raw: true, w: 4, ...N })
   })
   leg([[-44, -44], [-62, -22], [-70, -2]], '#CFD6DE')
   leg([[38, -44], [46, -24], [50, -4]], '#CFD6DE')
@@ -94,9 +94,9 @@ export function chienPao(k, b = still) {
   part(k, [[-66, -62], [-24, -78], [34, -78], [64, -66], [46, -38], [-18, -32], [-64, -40]], U.snow, { ...N, w: 11 })
   for (const [x, h] of [[-44, 24], [-22, 30], [2, 30], [26, 22]]) part(k, [[x - 10, -74], [x - 4, -74 - h], [x + 10, -76]], U.ice, { raw: true, w: 5, ...N })
   for (const [x, y, r] of [[-40, -54, 5], [-14, -60, 6], [12, -52, 5], [-26, -42, 4], [32, -58, 4]]) spot(k, x, y, r, r * 0.8, C.slate)
-  b('head', () => {
+  b('head', () => k.at({ x: -6 }, () => {
     // sabre fangs: straight steel blades from the upper jaw, tips snapped off
-    for (const [x, g] of [[100, 9], [74, 4]]) {
+    for (const [x, g] of [[96, 2], [72, 0]]) {
       const bl = box([[x - 11, -68], [x + 11, -68], [x + 13 + g, -18], [x + 8 + g, -4], [x + 3 + g, -16], [x - 2 + g, 0], [x - 8 + g, -14]], 7)
       part(k, bl, U.blade, { raw: true, w: 6, ink: 'night', lp: 0.9, lw: 2.4 })
       k.wax([[x - 5, -60], [x - 3 + g, -20]], { color: C.ivory, w: 4, p: 1.1, hand: 0.1 })
@@ -106,41 +106,45 @@ export function chienPao(k, b = still) {
     part(k, [[82, -110], [98, -132], [104, -104]], U.snow, { raw: true, w: 5, ...N })
     part(k, ellipse(80, -86, 30, 24, 18), U.snow, { raw: true, w: 9, ...N })
     part(k, [[56, -74], [40, -62], [58, -62]], U.ice, { raw: true, w: 4, ...N })
-    for (const x of [74, 100]) k.wax([[x - 13, -67], [x + 13, -67]], { color: M.gold, w: 7, p: 1.15, hand: 0.2 })
+    for (const x of [72, 96]) k.wax([[x - 13, -67], [x + 13, -67]], { color: M.gold, w: 7, p: 1.15, hand: 0.2 })
     k.wax([[74, -96], [88, -92]], { color: U.yellow, w: 6, p: 1.15, hand: 0.2 })
     k.dot(83, -93, 2.4, { ink: 'night' })
     k.pen([[68, -103], [90, -97]], { ink: 'night', w: 2.6, p: 0.85 })
     k.dot(107, -84, 2.6, { ink: 'night' })
     k.pen([[107, -82], [102, -76], [94, -76]], { ink: 'night', w: 2.2, p: 0.7 })
-  })
+  }))
 }
 
 export function tingLu(k, b = still) {
-  const leg = (x, c) => part(k, [[x - 13, -64], [x + 13, -64], [x + 7, -32], [x + 8, -8], [x + 13, 0], [x - 11, 0], [x - 7, -8], [x - 6, -32]], c, { raw: true, w: 7, ...W })
+  // a moose: long legs, shaggy shoulder hump, neck and long head hanging forward; the cauldron is its crown
+  const leg = (x, c) => part(k, [[x - 14, -116], [x + 14, -116], [x + 8, -62], [x + 7, -10], [x + 13, 0], [x - 11, 0], [x - 7, -10], [x - 8, -62]], c, { raw: true, w: 7, ...W })
   const shag = (pts, w = 7) => k.wax(pts, { color: U.shag, w, p: 1.15, hand: 0.6 })
-  leg(-48, U.shag)
-  leg(54, U.shag)
-  part(k, [[-98, -84], [-62, -112], [-8, -122], [36, -132], [70, -112], [82, -74], [54, -34], [-54, -30], [-102, -50]], U.hide, { ...W, w: 13, tint: C.bark, tp: 0.5 })
-  for (let i = 0; i < 10; i++) shag([[-88 + i * 16, -42], [-93 + i * 16, -16 - (i % 3) * 5]], 8)
-  for (let i = 0; i < 6; i++) shag([[-30 + i * 17, -124 - Math.min(i, 3) * 3], [-38 + i * 17, -108 - Math.min(i, 3) * 2]], 6)
-  for (const [x, y] of [[-66, -88], [-34, -96], [-50, -68], [-8, -78], [22, -92]]) k.wax([[x - 10, y + 3], [x, y - 3], [x + 10, y + 2]], { color: '#7A6258', w: 5, p: 0.9 })
+  leg(-46, U.shag)
+  leg(52, U.shag)
+  part(k, [[-102, -150], [-62, -170], [-14, -178], [26, -206], [62, -192], [82, -152], [66, -112], [8, -100], [-60, -102], [-106, -120]], U.hide, { ...W, w: 13, tint: C.bark, tp: 0.5 })
+  for (let i = 0; i < 10; i++) shag([[-90 + i * 16, -108], [-95 + i * 16, -84 - (i % 3) * 5]], 8)
+  for (const [x, y] of [[-70, -146], [-38, -152], [-54, -126], [-12, -134]]) k.wax([[x - 10, y + 3], [x, y - 3], [x + 10, y + 2]], { color: '#7A6258', w: 5, p: 0.9 })
+  part(k, [[-18, -176], [26, -212], [66, -194], [78, -158], [46, -146], [4, -152]], U.shag, { w: 9, ...W })
+  for (let i = 0; i < 6; i++) shag([[-8 + i * 15, -156 + (i % 2) * 4], [-14 + i * 15, -132 + (i % 3) * 4]], 7)
+  for (let i = 0; i < 4; i++) k.pen([[6 + i * 16, -196 + Math.abs(i - 1) * 5], [0 + i * 16, -176 + Math.abs(i - 1) * 5]], { ink: 'white', w: 2, p: 0.45 })
   leg(-76, U.hide)
-  leg(30, U.hide)
-  for (const x of [-76, 30, -48, 54]) k.wax([[x - 11, -3], [x + 12, -3]], { color: C.stone, w: 6, p: 1.15, hand: 0.2 })
-  shag([[-98, -80], [-110, -62], [-106, -44]])
+  leg(28, U.hide)
+  for (const x of [-76, 28, -46, 52]) k.wax([[x - 11, -3], [x + 12, -3]], { color: C.stone, w: 6, p: 1.15, hand: 0.2 })
+  shag([[-102, -146], [-114, -124], [-110, -102]])
   b('head', () => {
-    part(k, [[40, -124], [76, -112], [104, -84], [100, -50], [66, -46], [44, -70]], U.hide, { ...W, w: 10 })
-    for (let i = 0; i < 5; i++) shag([[50 + i * 11, -62 + i * 3], [44 + i * 11, -30 + i * 4]])
-    part(k, [[78, -92], [108, -88], [130, -66], [142, -38], [136, -18], [112, -16], [98, -34], [78, -54]], '#6A544C', { ...W, w: 9 })
-    k.wax([[128, -22], [138, -24]], { color: '#A89080', w: 7, p: 1.1 })
-    for (let i = 0; i < 3; i++) shag([[100 + i * 9, -22], [96 + i * 9, -4 + i * 2]], 6)
-    spot(k, 104, -68, 7, 6, C.scarlet)
-    k.dot(105, -69, 2.4, { ink: 'white' })
-    k.pen([[90, -80], [116, -72]], { ink: 'white', w: 2.8, p: 0.9 })
-    k.dot(136, -30, 2.4, { ink: 'night' })
-    part(k, [[76, -90], [58, -100], [72, -78]], U.shag, { raw: true, w: 5, ...W })
-    // the ritual cauldron rides on the skull; its two handles stand up like antlers
-    k.at({ x: 96, y: -90, s: 1.12 }, () => {
+    part(k, [[56, -184], [92, -172], [116, -150], [112, -112], [86, -102], [62, -124]], U.hide, { ...W, w: 10 })
+    for (let i = 0; i < 4; i++) shag([[70 + i * 10, -112 + i * 2], [66 + i * 10, -82 + i * 5]], 7)
+    part(k, [[92, -156], [106, -170], [100, -146]], U.shag, { raw: true, w: 5, ...W })
+    part(k, [[96, -156], [124, -152], [142, -124], [152, -84], [148, -58], [126, -52], [112, -70], [106, -100], [94, -124]], '#6A544C', { ...W, w: 9 })
+    k.wax([[132, -60], [146, -66]], { color: '#A89080', w: 9, p: 1.1 })
+    for (let i = 0; i < 3; i++) shag([[112 + i * 8, -62], [109 + i * 8, -40 + i * 3]], 6)
+    spot(k, 122, -122, 7, 6, C.scarlet)
+    k.dot(123, -123, 2.4, { ink: 'white' })
+    k.pen([[108, -136], [134, -126]], { ink: 'white', w: 2.8, p: 0.9 })
+    k.dot(146, -70, 2.6, { ink: 'night' })
+    k.pen([[146, -56], [136, -52], [126, -56]], { ink: 'night', w: 2.2, p: 0.7 })
+    // the ritual cauldron sits on the skull like a crown; its two handles stand up like antlers
+    k.at({ x: 112, y: -150, s: 0.88, rot: 0.1 }, () => {
       for (const s of [-1, 1]) {
         const x = s * 50
         const h = [[x - s * 10, -50], [x + s * 14, -56], [x + s * 18, -84], [x - s * 6, -90]]

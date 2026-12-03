@@ -45,18 +45,27 @@ export function mewtwo(k) {
   part(k, ellipse(-10, 34, 13, 13, 12), W.purple, { raw: true, w: 6, ...o })
   leg(0, 0, W.skin)
   k.pen([[-18, -214], [8, -200], [34, -210]], { ink: 'night', w: 2.2, p: 0.5 })
-  k.wax([[-22, -306], [-54, -274], [-34, -236]], { color: W.skin, w: 10, p: 1.15 })
-  k.pen([[-26, -312], [-62, -274], [-40, -232]], { ink: 'night', w: 2.2, p: 0.7 })
+  // the tube that runs from the back of the skull into the spine
+  const pipe = [[-22, -322], [-58, -306], [-74, -270], [-62, -236], [-36, -216]]
+  tube(k, pipe, 13, 13, W.skin, { lp: 0.9 })
+  k.wax(spline(pipe, false, 6).map(([x, y]) => [x + 3, y + 2]), { color: W.shade, w: 4, p: 0.9, hand: 0.2 })
+  for (const [x, y, dx, dy] of [[-42, -317, 4, -6], [-70, -288, 7, -3], [-70, -250, 7, 3], [-50, -224, 4, 6]]) k.pen([[x - dx, y - dy], [x + dx, y + dy]], { ink: 'night', w: 2, p: 0.7, hand: 0.1 })
   tube(k, [[4, -264], [6, -240]], 15, 18, W.skin)
   k.at({ x: -1, y: 65.5, s: 1.25 }, () => {
-    part(k, [[-13, -316], [-15, -336], [-3, -338], [3, -324]], W.skin, { w: 5, ...o })
-    part(k, [[19, -326], [24, -343], [35, -342], [38, -322]], W.skin, { w: 5, ...o })
+    // two short blunt horns
+    part(k, [[-14, -314], [-17, -337], [-4, -340], [2, -320]], W.skin, { raw: true, w: 5, ...o })
+    part(k, [[18, -324], [22, -344], [35, -343], [38, -320]], W.skin, { raw: true, w: 5, ...o })
     part(k, [[-24, -296], [-12, -322], [22, -328], [44, -306], [52, -284], [34, -264], [2, -262], [-18, -274]], W.skin, { w: 8, ...o })
-    for (const [x, y] of [[18, -298], [40, -294]]) {
-      k.wax([[x - 8, y - 4], [x + 6, y + 2]], { color: W.eye, w: 5, p: 1.15, hand: 0.2 })
-      k.pen([[x - 9, y - 7], [x + 7, y - 1]], { ink: 'night', w: 2.4, p: 0.9, hand: 0.2 })
+    k.wax([[-14, -290], [-6, -272], [10, -266]], { color: W.shade, w: 5, p: 0.7 })
+    // narrow angular eyes with a purple iris under a hard brow
+    for (const [x, y, e] of [[15, -297, 1], [39, -293, 0.72]]) {
+      part(k, [[x - 12 * e, y - 5], [x + 9 * e, y], [x + 3 * e, y + 5], [x - 8 * e, y + 2]], '#FFFFFF', { raw: true, w: 3, lw: 1.8, lp: 0.9, ink: 'night' })
+      k.scribble(ellipse(x - 1 * e, y, 3.4 * e, 3.4, 8), { color: W.deep, w: 3, p: 1.15, register: 0 })
+      k.dot(x - 1 * e, y, 1.3, { ink: 'night' })
+      k.pen([[x - 14 * e, y - 9], [x + 10 * e, y - 2]], { ink: 'night', w: 3, p: 1, hand: 0.1 })
     }
-    k.pen([[36, -274], [44, -272]], { ink: 'night', w: 2, p: 0.7 })
+    k.pen([[40, -286], [45, -280], [40, -278]], { ink: 'night', w: 2, p: 0.8, hand: 0.1 })
+    k.pen([[26, -269], [29, -272], [45, -272]], { ink: 'night', w: 2.6, p: 0.95, hand: 0.1 })
   })
   tube(k, [[20, -226], [52, -204], [84, -218]], 15, 10, W.skin)
   hand(k, 86, -219, -0.25)

@@ -34,17 +34,19 @@ Nothing is an image: every stroke is made by code.
 | 27 | A princess, a thief and steam | Kalos · a crystal cavern | cosmic |
 | 28 | The hole in the sky | Alola · Altar of the Sunne and Moone | cosmic |
 | 29 | The one who steals the light | Alola · Ultra Megalopolis | cosmic |
-| 30 | The four guardians | Alola · the four islands | holy |
-| 31 | Made, not born | Alola · the Aether lab | lab |
-| 32 | The Darkest Day | Galar · Hammerlocke | storm |
-| 33 | The forgotten king | Galar · the Crown Tundra | holy |
-| 34 | Two towers | Galar · the Isle of Armor | jungle |
-| 35 | The bottom of the crater | Paldea · Area Zero | cosmic |
-| 36 | The sleeper under the crater | Paldea · the Area Zero Underdepths | cosmic |
-| 37 | Four cursed treasures | Paldea · the four shrines | dark |
-| 38 | The ogre and the liars | Paldea · Kitakami | jungle |
-| 39 | Crowd favorites | Today · a stadium | clash |
-| 40 | Your turn | Today | meadow |
+| 30 | Visitors from Ultra Space | Alola · Ultra Space | cosmic |
+| 31 | The four guardians | Alola · the four islands | holy |
+| 32 | Made, not born | Alola · the Aether lab | lab |
+| 33 | The Darkest Day | Galar · Hammerlocke | storm |
+| 34 | The forgotten king | Galar · the Crown Tundra | holy |
+| 35 | Two towers | Galar · the Isle of Armor | jungle |
+| 36 | The bottom of the crater | Paldea · Area Zero | cosmic |
+| 37 | The sleeper under the crater | Paldea · the Area Zero Underdepths | cosmic |
+| 38 | Out of the time machine | Paldea · Area Zero · the Zero Lab | lab |
+| 39 | Four cursed treasures | Paldea · the four shrines | dark |
+| 40 | The ogre and the liars | Paldea · Kitakami | jungle |
+| 41 | Crowd favorites | Today · a stadium | clash |
+| 42 | Your turn | Today | meadow |
 
 Each scene's story and how its Pokémon relate is in `src/lore.js`, shown in the card above the bottom bar (the speech-bubble button hides it).
 

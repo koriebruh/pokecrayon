@@ -1,5 +1,5 @@
 import { C } from './palette.js'
-import { ellipse } from '../engine/geom.js'
+import { ellipse, arc } from '../engine/geom.js'
 import { part, M } from './mon.js'
 
 export const T = {
@@ -96,4 +96,19 @@ export function fini(k) {
     k.wax(mxs([[10, -44], [22, -20], [18, 14], [28, 40]], s), { color: T.aqua, w: 6, p: 1.15, hand: 0.5 })
   }
   body(k, T.aqua, T.aqua)
+}
+
+export function cosmoem(k) {
+  const G = M.gold
+  part(k, ellipse(0, 0, 52, 52, 26), '#151B52', { raw: true, w: 12, line: false })
+  k.ellipse(0, 0, 58, 58, { tool: 'wax', color: G, w: 10, p: 1.15, n: 36 })
+  k.wax(arc(0, 0, 58, 3.4, 4.6, 8), { color: C.butter, w: 4, p: 1, hand: 0.3 })
+  k.ellipse(0, 0, 39, 39, { tool: 'wax', color: G, w: 6, p: 1.15, n: 30 })
+  k.scribble(ellipse(-2, 2, 22, 19, 14), { color: T.gasA, w: 8, p: 1.1, angle: 30, register: 0 })
+  k.scribble(ellipse(2, -2, 12, 10, 12), { color: T.gasB, w: 5, p: 1.1, angle: -30, register: 0 })
+  spot(k, 0, 0, 5.5, 5.5, T.gasC)
+  spot(k, 0, 0, 2.6, 2.6, C.ivory)
+  for (const [x, y, r] of [[-20, -14, 2.8], [16, -20, 2.4], [22, 10, 2.8], [-14, 20, 2.4], [-26, 6, 2], [6, 26, 2], [-4, -26, 2]]) spot(k, x, y, r, r, C.butter)
+  for (const r of [64, 52, 43, 35]) k.ellipse(0, 0, r, r, { ink: 'night', w: 2.2, p: r > 60 ? 0.75 : 0.5, n: 36 })
+  for (const s of [-1, 1]) part(k, [[s * 60, -9], [s * 76, -6], [s * 80, 0], [s * 76, 6], [s * 60, 9]], G, { raw: true, w: 5, ink: 'night', lp: 0.7 })
 }

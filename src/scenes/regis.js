@@ -14,15 +14,16 @@ const WALL = '#5A504A'
 const WALL2 = '#766A60'
 const SEAM = '#2B2523'
 const CARVE = '#D6CBB2'
-const GIG = { x: 20, y: 246, s: 0.9 }
-const CH = [-330, -196]
-const TIE = [0, 56]
-const EL = { x: 336, y: -176, s: 1.15 }
+const GIG = { x: 8, y: 228, s: 0.74 }
+const CS = 0.75
+const CH = [-222, -214]
+const TIE = [0, 56 * CS]
+const EL = { x: 232, y: -212, s: 0.95 }
 const SMALL = [
-  [regirock, -416, 214, 0.98, 0],
-  [regidrago, 412, 214, 0.92, 1.9],
-  [regice, -292, 266, 1.02, 0.9],
-  [registeel, 294, 266, 1.04, 2.8]
+  [regirock, -236, 196, 0.7, 0],
+  [regidrago, 222, 196, 0.68, 1.9],
+  [regice, -140, 272, 0.72, 0.9],
+  [registeel, 156, 272, 0.72, 2.8]
 ]
 const DOTS = []
 const SLABS = []
@@ -108,7 +109,7 @@ export default {
     k.wax([[-820, FLOOR], [-300, FLOOR + 3], [300, FLOOR - 2], [820, FLOOR]], { color: '#8E8274', w: 6, p: 0.9, hand: 0.8 })
     for (let i = -7; i <= 7; i++) k.wax([[i * 118 + 59, FLOOR + 4], [(i * 118 + 59) * 2.3, 800]], { color: SEAM, w: 4, p: 0.7, hand: 0.6 })
     for (const y of [222, 300, 420, 600]) k.wax([[-820, y], [0, y + 4], [820, y]], { color: SEAM, w: 4, p: 0.6, hand: 0.8 })
-    k.scribble(ellipse(GIG.x, GIG.y + 4, 150, 13, 16), { color: '#1C1817', w: 9, p: 1.05, angle: 2, register: 0.2 })
+    k.scribble(ellipse(GIG.x, GIG.y + 4, 124, 11, 16), { color: '#1C1817', w: 9, p: 1.05, angle: 2, register: 0.2 })
     for (const [, x, y, s] of SMALL) k.scribble(ellipse(x, y + 3, 62 * s, 8, 14), { color: '#1C1817', w: 7, p: 1, angle: 2, register: 0.2 })
     S.portal()
     const v = ringVeil(S, 'door', AT, BR, ['#7E7468', '#B0A592', '#CFC4AC'])
@@ -122,22 +123,24 @@ export default {
     const LP = S.puppet('land', { rho: 1.03, animate: (t, rig) => rig.set('root', { ty: 7 * Math.sin(t * 0.9), tx: 4 * Math.sin(t * 1.3 - 0.6), rot: 0.03 * Math.sin(t * 0.7) }) })
     LP.rig.bone('turn', { at: [CH[0] + TIE[0], CH[1] + TIE[1]] })
     LP.rig.get('root').at = [CH[0] + TIE[0], CH[1] + TIE[1]]
-    LP.ink.at({ x: CH[0], y: CH[1], s: 1 }, () => chunk(LP.ink))
+    LP.ink.at({ x: CH[0], y: CH[1], s: CS }, () => chunk(LP.ink))
     const EP = S.puppet('eleki', { rho: 1.03, animate: (t, rig) => rig.set('root', { ty: 9 * Math.sin(t * 1.7), rot: 0.08 * Math.sin(t * 2.3) }) })
     EP.rig.bone('turn', { at: [EL.x, EL.y] })
     EP.rig.get('root').at = [EL.x, EL.y]
     EP.ink.at(EL, () => regieleki(EP.ink))
-    SMALL.forEach(([draw, x, y, s, ph], i) => {
+    const small = ([draw, x, y, s, ph], i) => {
       const P = S.puppet(`regi${i}`, { rho: i < 2 ? 1.02 : 1.05, animate: (t, rig) => rig.set('root', { rot: 0.035 * Math.sin(t * 1.5 + ph), ty: -3 * Math.abs(Math.sin(t * 1.5 + ph)) }) })
       P.rig.bone('turn', { at: [x, y] })
       P.rig.get('root').at = [x, y]
       P.ink.at({ x, y, s }, () => draw(P.ink))
-    })
+    }
+    SMALL.slice(0, 2).forEach(small)
     const heave = (t) => Math.sin(t * 1.3)
     const GP = S.puppet('gigas', { rho: 1.04, animate: (t, rig) => rig.set('root', { tx: 5 * heave(t), rot: 0.016 * heave(t) }) })
     GP.rig.bone('turn', { at: [GIG.x, GIG.y] })
     GP.rig.get('root').at = [GIG.x, GIG.y]
     GP.ink.at(GIG, () => regigigas(GP.ink))
+    SMALL.slice(2).forEach((m, i) => small(m, i + 2))
     const hx = GIGAS_HAND[0] * GIG.s
     const hy = GIGAS_HAND[1] * GIG.s
     S.live('pull', { rho: 1.035 }, (q, t) => {
@@ -155,8 +158,8 @@ export default {
       for (let i = 0; i < 6; i++) {
         const F = rng('regis-spark', i, frame)
         const an = F() * TAU
-        const r = 70 + F() * 34
-        const x = EL.x + Math.cos(an) * r
+        const r = 58 + F() * 26
+        const x = EL.x + Math.cos(an) * r * 0.6
         const y = EL.y + 9 * Math.sin(t * 1.7) + Math.sin(an) * r
         q.wax([[x, y], [x + 8, y - 9], [x + 3, y - 12], [x + 12, y - 22]], { color: i % 2 ? G.volt : C.ivory, w: 3, p: 1.1, hand: 0, seed: 600 + i })
       }

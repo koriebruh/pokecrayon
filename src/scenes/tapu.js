@@ -3,14 +3,15 @@ import { rng, TAU } from '../engine/rng.js'
 import { ellipse, arc } from '../engine/geom.js'
 import { bands, ridge, glow, cloud, sunRays } from '../kit/paint.js'
 import { roundHole, ringVeil, ringRim, twinkles } from '../kit/space.js'
-import { koko, lele, bulu, fini, T } from '../kit/mon-tapu.js'
+import { koko, lele, bulu, fini, cosmoem, T } from '../kit/mon-tapu.js'
 
 const AT = [0, -100]
 const BR = 116
 const hole = roundHole(AT, BR, 'tapu')
 const SEA = 24
 const TAPUS = [[koko, -220, -196, 0], [lele, 220, -196, 1.6], [bulu, -198, 150, 3.1], [fini, 198, 150, 4.6]]
-const TW = [[-420, 90, 10], [-90, 70, 9], [120, 120, 10], [430, 80, 10], [-330, 210, 9], [0, 210, 11], [350, 230, 9], [-480, -260, 9], [470, -280, 9]]
+const COSMOEM = [0, 160]
+const TW = [[-420, 90, 10], [-90, 70, 9], [120, 120, 10], [430, 80, 10], [-330, 210, 9], [-70, 250, 11], [350, 230, 9], [-480, -260, 9], [470, -280, 9]]
 
 function isle(k, x, y, w, h, colors, cap) {
   k.scribble(ellipse(x, y + 2, w * 1.08, Math.max(5, h * 0.09), 16), { color: C.sand, w: 7, p: 1.15, angle: 2, register: 0 })
@@ -27,7 +28,7 @@ export default {
   ma: 0,
   ratio: 6,
   center: [0, -20],
-  alt: 'Four island guardians hover over a bright sea with four green islands, each a small black figure inside an open totem shell: a yellow bird mask with an orange crest, a pink butterfly, a red bull with a gold bell, and a purple swordfish. In the middle floats a little round cloud of blue and purple star gas, glowing.',
+  alt: 'Four island guardians hover over a bright sea with four green islands, each a small black figure inside an open totem shell: a yellow bird mask with an orange crest, a pink butterfly, a red bull with a gold bell, and a purple swordfish. In the middle floats a little round cloud of blue and purple star gas, glowing, with two pale cloud puffs on its head. Below it hangs a small dark-blue starry sphere locked inside golden rings.',
   portal: { at: AT, hole },
   build(S) {
     const k = S.layer('sea', { rho: 1 })
@@ -56,10 +57,13 @@ export default {
     isle(k, 214, 300, 150, 48, [C.leaf, C.deep], T.purple)
     for (const [, x, y] of TAPUS) k.scribble(ellipse(x, y > 0 ? 272 : SEA + 44, 60, 6, 12), { color: y > 0 ? C.pine : C.teal, w: 6, p: 0.9, angle: 2, register: 0.2 })
     for (const s of [-1, 1]) {
-      k.scribble(ellipse(AT[0] + s * 106, AT[1] - 106, 42, 36, 16), { color: T.gasC, w: 16, p: 1.15, angle: 30 * s, register: 0 })
-      k.scribble(ellipse(AT[0] + s * 114, AT[1] - 114, 26, 22, 14), { color: C.mist, w: 10, p: 0.9, angle: -30, register: 0.2 })
-      k.wax(arc(AT[0] + s * 106, AT[1] - 106, 44, s > 0 ? -2.4 : -3.6, s > 0 ? 0.5 : -0.7, 10, 38), { color: T.gasB, w: 5, p: 1, hand: 0.6 })
-      for (const [dx, dy] of [[-10, -14], [14, 4], [-4, 14]]) k.dot(AT[0] + s * 106 + dx, AT[1] - 106 + dy, 3, { tool: 'wax', color: C.butter, p: 1.15 })
+      for (const [x, y, r] of [[s * 80, -238, 46], [s * 152, -52, 32]]) {
+        k.scribble(ellipse(AT[0] + x, y, r, r * 0.86, 16), { color: T.gasC, w: r * 0.4, p: 1.15, angle: 30 * s, register: 0 })
+        k.scribble(ellipse(AT[0] + x - 4, y - r * 0.2, r * 0.56, r * 0.46, 14), { color: C.mist, w: r * 0.24, p: 1, angle: -30, register: 0.2 })
+        k.wax(arc(AT[0] + x, y, r * 0.98, 0.3, 2.9, 10), { color: T.gasB, w: 6, p: 1.1, hand: 0.5 })
+        k.ellipse(AT[0] + x, y, r + 3, r * 0.86 + 3, { ink: 'night', w: 2.2, p: 0.5, n: 24 })
+        for (const [dx, dy] of [[-0.3, -0.3], [0.35, 0.1], [-0.1, 0.4]]) k.dot(AT[0] + x + dx * r, y + dy * r, 3, { tool: 'wax', color: C.butter, p: 1.15 })
+      }
     }
     for (let i = 0; i < 16; i++) {
       const a = (i / 16) * TAU + 0.2
@@ -80,6 +84,8 @@ export default {
       P.rig.get('root').at = [x, y]
       P.ink.at({ x, y, s: 0.84 }, () => draw(P.ink))
     })
+    const E = S.layer('cosmoem', { rho: 1.03 })
+    E.at({ x: COSMOEM[0], y: COSMOEM[1], s: 0.95 }, () => cosmoem(E))
     S.live('light', { rho: 1 }, (q, t) => {
       for (let i = 0; i < 16; i++) {
         const a = (i / 16) * TAU + t * (i % 2 ? 0.5 : -0.35)

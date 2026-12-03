@@ -10,6 +10,8 @@ const AT = [0, -56]
 const BR = 116
 const hole = roundHole(AT, BR, 'galar')
 const TOP = 236
+const WY = TOP + 52
+const WS = 0.78
 const STONE = '#4A4658'
 const DARK = '#2B2838'
 
@@ -57,9 +59,14 @@ export default {
     }
     for (let i = 0; i < 9; i++) {
       const x = -520 + i * 130
-      k.wax([[x, TOP + 60], [x, TOP + 400]], { color: DARK, w: 16, p: 0.9, hand: 0.5 })
-      k.scribble([[x + 30, TOP + 26], [x + 80, TOP + 26], [x + 80, TOP + 96], [x + 30, TOP + 96]], { color: C.marigold, w: 10, p: 0.8, register: 0.3 })
+      k.wax([[x, TOP + 130], [x, TOP + 470]], { color: DARK, w: 16, p: 0.9, hand: 0.5 })
+      k.scribble([[x + 30, TOP + 108], [x + 80, TOP + 108], [x + 80, TOP + 178], [x + 30, TOP + 178]], { color: C.marigold, w: 10, p: 0.8, register: 0.3 })
     }
+    // the tower top is a floor the wolves stand on, its front edge at TOP + 84
+    k.scribble([[-620, TOP - 8], [620, TOP - 8], [620, TOP + 82], [-620, TOP + 82]], { color: '#6A6578', w: 22, p: 0.95, angle: 3, register: 0.2 })
+    for (let i = -6; i <= 6; i++) k.wax([[i * 96, TOP - 4], [i * 118, TOP + 82]], { color: DARK, w: 3.4, p: 0.7, hand: 0.5 })
+    k.wax([[-620, TOP + 84], [0, TOP + 86], [620, TOP + 84]], { color: C.stone, w: 7, p: 0.9, hand: 0.6 })
+    k.wax([[-620, TOP + 94], [620, TOP + 94]], { color: DARK, w: 8, p: 0.9, hand: 0.6 })
     k.scribble([[-60, TOP - 12], [-36, TOP - 70], [36, TOP - 70], [60, TOP - 12]], { color: STONE, w: 12, p: 1.15, register: 0 })
     k.pen([[-60, TOP - 12], [-36, TOP - 70], [36, TOP - 70], [60, TOP - 12]], { ink: 'white', w: 2.4, p: 0.5 })
     k.wax([[-30, TOP - 74], [30, TOP - 74]], { color: M.gold, w: 8, p: 1.1, hand: 0.4 })
@@ -77,13 +84,13 @@ export default {
     E.rig.get('root').at = AT
     E.ink.at({ x: AT[0], y: AT[1] }, () => eternatus(E.ink, BR))
     const Z = S.puppet('zacian', { rho: 1.04, animate: (t, rig) => rig.set('root', { ty: 3 * Math.sin(t * 1.3), rot: 0.015 * Math.sin(t * 0.9) }) })
-    Z.rig.bone('turn', { at: [-200, TOP] })
-    Z.rig.get('root').at = [-200, TOP]
-    Z.ink.at({ x: -191, y: TOP - 8, s: 0.66 }, () => zacian(Z.ink))
+    Z.rig.bone('turn', { at: [-168, WY] })
+    Z.rig.get('root').at = [-168, WY]
+    Z.ink.at({ x: -168, y: WY, s: WS }, () => zacian(Z.ink))
     const A = S.puppet('zamazenta', { rho: 1.04, animate: (t, rig) => rig.set('root', { ty: 3 * Math.sin(t * 1.3 + 2), rot: 0.015 * Math.sin(t * 0.9 + 1) }) })
-    A.rig.bone('turn', { at: [200, TOP] })
-    A.rig.get('root').at = [200, TOP]
-    A.ink.at({ x: 191, y: TOP - 8, s: 0.66, flip: true }, () => zamazenta(A.ink))
+    A.rig.bone('turn', { at: [168, WY] })
+    A.rig.get('root').at = [168, WY]
+    A.ink.at({ x: 168, y: WY, s: WS, flip: true }, () => zamazenta(A.ink))
     S.live('darkest', { rho: 1 }, (q, t) => {
       const n = Math.floor(t * 5)
       for (let j = 0; j < 2; j++) {
