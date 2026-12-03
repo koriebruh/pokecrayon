@@ -72,3 +72,8 @@ Proof a scene: `node tools/shot.mjs --query "only=mew&solo=1" --size 1200x700 --
   `src/style.css`, `tools/`) is from [kevintngo/dino-zoom](https://github.com/kevintngo/dino-zoom) by Kevin Ngo, which
   has no license file: ask the author before publishing or redistributing it.
 - The scenes (`src/scenes/`), `src/kit/mon*.js`, `src/kit/space.js` and `src/sound.js` are new.
+
+## Video
+
+`film/tour.mp4` is a 42-second silent fly-through of all 42 scenes (1280x720). Re-record it with
+`node tools/film.mjs --per=1 --crf=29` (needs Google Chrome and ffmpeg; `--per` is seconds per scene).
