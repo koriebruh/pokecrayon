@@ -75,5 +75,10 @@ Proof a scene: `node tools/shot.mjs --query "only=mew&solo=1" --size 1200x700 --
 
 ## Video
 
-`film/tour.mp4` is a 42-second silent fly-through of all 42 scenes (1280x720). Re-record it with
-`node tools/film.mjs --per=1 --crf=29` (needs Google Chrome and ffmpeg; `--per` is seconds per scene).
+`film/tour.mp4` is an 84-second fly-through of all 42 scenes (1920x1080, 2 seconds per scene) with the chiptune theme.
+
+    node tools/film.mjs --per=2 --size=1920x1080 --dpr=2 --crf=18 --out=out/master4k.mp4
+
+records a silent 4K master (needs Google Chrome and ffmpeg; about 25 minutes and 1.9 GB). `node tools/theme.mjs`
+writes the theme: an original 25.6-second loop in Game Boy style, synthesized from pulse, triangle and noise waves.
+It also plays on the site when sound is on (`assets/theme.mp3`).

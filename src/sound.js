@@ -17,6 +17,7 @@ export function createSound(moods) {
   let master = null
   let noiseBuf = null
   let on = false
+  let music = null
   const voices = new Map()
   const clock = { sfx: 0, arp: 0, drum: 0, step: 0, n: 0 }
 
@@ -176,6 +177,13 @@ export function createSound(moods) {
       on = v
       if (on) start()
       if (master) master.gain.setTargetAtTime(on ? 0.8 : 0, ac.currentTime, 0.25)
+      if (!music) {
+        music = new Audio(new URL('../assets/theme.mp3', import.meta.url))
+        music.loop = true
+        music.volume = 0.3
+      }
+      if (on) music.play().catch(() => {})
+      else music.pause()
     },
     update(pos, paused) {
       if (!ac || !on) return
@@ -191,7 +199,7 @@ export function createSound(moods) {
       want.set(b, (want.get(b) ?? 0) + w)
       for (const name of want.keys()) voice(name)
       const t = ac.currentTime
-      for (const [name, v] of voices) v.out.gain.setTargetAtTime((want.get(name) ?? 0) * (paused ? 0.4 : 1), t, 0.5)
+      for (const [name, v] of voices) v.out.gain.setTargetAtTime((want.get(name) ?? 0) * (paused ? 0.25 : 0.6), t, 0.5)
       const lead = MOODS[w > 0.5 ? b : a]
       if (clock.scene !== undefined && clock.scene !== j) {
         burst('bandpass', 300, t, 0.9, 0.3, 2600)

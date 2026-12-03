@@ -10,6 +10,7 @@ const fps = Number(args.fps ?? 30)
 const [W, H] = (args.size ?? '1280x720').split('x').map(Number)
 const per = Number(args.per ?? 2.1)
 const from = Number(args.from ?? 0)
+const dpr = Number(args.dpr ?? 1)
 const file = path.resolve(root, args.out ?? 'film/tour.mp4')
 fs.mkdirSync(path.dirname(file), { recursive: true })
 
@@ -69,7 +70,7 @@ try {
   const S = (m, p) => cdp.send(m, p, sessionId)
   await S('Page.enable')
   await S('Runtime.enable')
-  await S('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: 1, mobile: false })
+  await S('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: dpr, mobile: false })
   await S('Page.navigate', { url: `http://127.0.0.1:${port}/index.html?shot=1` })
   const evaluate = async (expression) => {
     const r = await S('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })
@@ -104,7 +105,7 @@ try {
       document.getElementById('when').textContent = d.when + ' · ' + d.name
       await window.__set(${JSON.stringify({ pos, time: t, intro: 1 })})
     })()`)
-    const shot = await S('Page.captureScreenshot', { format: 'jpeg', quality: 93, captureBeyondViewport: false })
+    const shot = await S('Page.captureScreenshot', { format: 'jpeg', quality: 95, captureBeyondViewport: false })
     if (!enc.stdin.write(Buffer.from(shot.data, 'base64'))) await new Promise((r) => enc.stdin.once('drain', r))
     if (f % (fps * 10) === 0) console.log(`frame ${f} of ${last}, ${((Date.now() - start) / 1000).toFixed(0)}s`)
   }
