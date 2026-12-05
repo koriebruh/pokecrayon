@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { serve, root } from './serve.mjs'
 
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const CHROME = process.env.CHROME || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome')
 
 function parse(argv) {
   const o = { page: 'index.html', size: '1280x800', dpr: 1, out: 'out/shot.png', shots: [], query: '' }
@@ -17,6 +17,7 @@ function parse(argv) {
     else if (a === '--query') o.query = argv[++i]
     else if (a === '--shot') o.shots.push(argv[++i])
     else if (a === '--eval') o.eval = argv[++i]
+    else if (a === '--pre') o.pre = argv[++i]
     else if (a === '--live') o.live = true
   }
   if (!o.shots.length) o.shots.push('')
@@ -29,7 +30,7 @@ function launch(profile, w, h) {
       CHROME,
       [
         '--headless=new',
-        '--use-angle=metal',
+        ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []),
         '--enable-gpu',
         '--ignore-gpu-blocklist',
         '--remote-debugging-port=0',
@@ -96,7 +97,7 @@ function connect(url) {
 const o = parse(process.argv.slice(2))
 const [W, H] = o.size.split('x').map(Number)
 const { server, port } = await serve(0)
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'deep-time-shot-'))
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pokecrayon-shot-'))
 const { child, ws } = await launch(profile, W, H)
 let failed = false
 try {
@@ -134,6 +135,7 @@ try {
     if (Date.now() - t0 > 60000) throw new Error('page never became ready')
     await new Promise((r) => setTimeout(r, 100))
   }
+  if (o.pre) await evaluate(o.pre)
   const base = path.resolve(root, o.out)
   fs.mkdirSync(path.dirname(base), { recursive: true })
   for (let i = 0; i < o.shots.length; i++) {

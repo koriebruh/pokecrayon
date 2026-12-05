@@ -1,7 +1,7 @@
 # Brief for drawing scenes of the Pokémon tour
 
 A fan-made "endless zoom" website about the Pokémon world. Every stroke is drawn live by code (WebGL wax crayon +
-ballpoint engine). Project root: /Users/mitengineer/dev-ex/ex-6/pokemon (plain ES modules, no build). The engine and
+ballpoint engine). Plain ES modules, no build. The engine and
 many scenes exist and work. Other agents are drawing other scenes at the same moment.
 
 ## Your files
@@ -11,7 +11,7 @@ ids are already registered in `src/scenes/index.js`. Your scene's spec is in `do
 
 ## Read first, completely
 
-1. /Users/mitengineer/dev-ex/ex-6/ref/docs/SCENES.md: the engine contract (space, layers, rho, veil and rim, pens,
+1. The engine contract (space, layers, rho, veil and rim, pens,
    live strokes, puppets). Ignore its "no purple" rule and its dinosaur rules.
 2. `src/scenes/johto.js` + `src/kit/mon-johto.js` and `src/scenes/alola.js` + `src/kit/mon-alola.js`: finished scenes,
    the standard to match (roundHole, ringVeil, ringRim, puppets with `rig.bone('turn', { at })`,

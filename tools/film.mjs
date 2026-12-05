@@ -4,7 +4,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { serve, root } from './serve.mjs'
 
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const CHROME = process.env.CHROME || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome')
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, '').split('=')))
 const fps = Number(args.fps ?? 30)
 const [W, H] = (args.size ?? '1280x720').split('x').map(Number)
@@ -16,7 +16,7 @@ fs.mkdirSync(path.dirname(file), { recursive: true })
 
 function launch(profile) {
   return new Promise((resolve, reject) => {
-    const child = spawn(CHROME, ['--headless=new', '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--window-size=${W},${H}`, '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] })
+    const child = spawn(CHROME, ['--headless=new', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--enable-gpu', '--ignore-gpu-blocklist', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--window-size=${W},${H}`, '--hide-scrollbars', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] })
     let buf = ''
     const timer = setTimeout(() => reject(new Error('Chrome did not start')), 20000)
     child.stderr.on('data', (d) => {
@@ -59,9 +59,11 @@ function connect(url) {
 }
 
 const { server, port } = await serve(0)
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'first-egg-film-'))
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'pokecrayon-film-'))
 const { child, ws } = await launch(profile)
-const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(args.crf ?? 23), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', file], { stdio: ['pipe', 'inherit', 'inherit'] })
+const silent = file.replace(/\.mp4$/, '.silent.mp4')
+const wav = file.replace(/\.mp4$/, '.wav')
+const enc = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(args.crf ?? 23), '-pix_fmt', 'yuv420p', silent], { stdio: ['pipe', 'inherit', 'inherit'] })
 let code = 0
 try {
   const cdp = await connect(ws)
@@ -86,7 +88,7 @@ try {
     const m = await import('/src/scenes/index.js')
     window.__defs = await m.load()
     const s = document.createElement('style')
-    s.textContent = '.shot #tag{display:flex!important}#tag button{display:none!important}#when{margin:0 .4rem!important;font-size:1.5rem!important}#tag{padding:.5rem 1rem!important}'
+    s.textContent = '.shot #tag{display:flex!important}#tag button{display:none!important}#when{margin:0 .4rem!important;font-size:${Math.round(W / 46)}px!important}#tag{padding:.5rem 1.2rem!important;bottom:${Math.round(H / 30)}px!important}'
     document.head.append(s)
     await document.fonts.load('24px "Patrick Hand"')
     return window.__defs.length
@@ -102,13 +104,54 @@ try {
     const pos = k + u - (0.7 * Math.sin(2 * Math.PI * u)) / (2 * Math.PI)
     await evaluate(`(async () => {
       const d = window.__defs[${Math.round(pos) % count}]
-      document.getElementById('when').textContent = d.when + ' · ' + d.name
+      document.getElementById('when').textContent = ${JSON.stringify(args.url && f >= last - fps * 1.5 ? args.url : '')} || d.when + ' · ' + d.name
       await window.__set(${JSON.stringify({ pos, time: t, intro: 1 })})
     })()`)
     const shot = await S('Page.captureScreenshot', { format: 'jpeg', quality: 95, captureBeyondViewport: false })
     if (!enc.stdin.write(Buffer.from(shot.data, 'base64'))) await new Promise((r) => enc.stdin.once('drain', r))
     if (f % (fps * 10) === 0) console.log(`frame ${f} of ${last}, ${((Date.now() - start) / 1000).toFixed(0)}s`)
   }
+  // the soundtrack: the site's own sound engine, rendered offline along the same camera path
+  const seconds = last / fps
+  const b64 = await evaluate(`(async () => {
+    const { createSound } = await import('/src/sound.js')
+    const rate = 44100
+    const ctx = new OfflineAudioContext(1, Math.ceil(${seconds} * rate), rate)
+    const moods = window.__defs.map((d) => d.mood)
+    const sound = createSound(() => moods, () => ctx)
+    sound.set(true)
+    for (let t = 0; t < ${seconds}; t += 0.1) {
+      ctx.suspend(t).then(() => {
+        const b = t / ${per}
+        const k = Math.floor(b)
+        const u = b - k
+        sound.update(k + u - (0.7 * Math.sin(2 * Math.PI * u)) / (2 * Math.PI), false)
+        ctx.resume()
+      })
+    }
+    const data = (await ctx.startRendering()).getChannelData(0)
+    const pcm = new Int16Array(data.length)
+    for (let i = 0; i < data.length; i++) pcm[i] = Math.max(-1, Math.min(1, data[i])) * 32767
+    const bytes = new Uint8Array(pcm.buffer)
+    let s = ''
+    for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768))
+    return btoa(s)
+  })()`)
+  const pcm = Buffer.from(b64, 'base64')
+  const head = Buffer.alloc(44)
+  head.write('RIFF', 0)
+  head.writeUInt32LE(36 + pcm.length, 4)
+  head.write('WAVEfmt ', 8)
+  head.writeUInt32LE(16, 16)
+  head.writeUInt16LE(1, 20)
+  head.writeUInt16LE(1, 22)
+  head.writeUInt32LE(44100, 24)
+  head.writeUInt32LE(88200, 28)
+  head.writeUInt16LE(2, 32)
+  head.writeUInt16LE(16, 34)
+  head.write('data', 36)
+  head.writeUInt32LE(pcm.length, 40)
+  fs.writeFileSync(wav, Buffer.concat([head, pcm]))
   cdp.close()
 } catch (err) {
   console.error(String(err.stack || err))
@@ -116,6 +159,12 @@ try {
 } finally {
   enc.stdin.end()
   await new Promise((r) => enc.on('close', r))
+  if (!code && fs.existsSync(wav)) {
+    const d = fs.statSync(wav).size / 88200
+    const mux = spawn('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-i', silent, '-i', wav, '-c:v', 'copy', '-af', `loudnorm=I=-16:TP=-1.5,afade=t=in:d=0.4,afade=t=out:st=${(d - 1.5).toFixed(2)}:d=1.5`, '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', file], { stdio: 'inherit' })
+    code = await new Promise((r) => mux.on('close', r))
+    if (!code) for (const f of [silent, wav]) fs.rmSync(f)
+  }
   child.kill('SIGKILL')
   server.close()
   setTimeout(() => {

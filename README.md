@@ -1,7 +1,40 @@
-# From the first egg
+# pokecrayon
 
-A fan-made endless zoom through the creation myth of the Pokémon world, drawn live in wax crayon and ballpoint.
-Nothing is an image: every stroke is made by code.
+**The whole Pokémon story, drawn live in crayon by code.** An endless zoom from the first egg to a grassy route
+today: 42 scenes, every legendary and mythical Pokémon through Gen 9, and not a single image file.
+
+**Live: [pokecrayon.vercel.app](https://pokecrayon.vercel.app)**
+
+[![pokecrayon](docs/img/cover.jpg)](https://pokecrayon.vercel.app)
+
+| | |
+| --- | --- |
+| ![Truth and ideals](docs/img/truth-and-ideals.jpg) | ![The tower that burned](docs/img/the-tower-that-burned.jpg) |
+| ![The first choice](docs/img/the-first-choice.jpg) | ![Time and space](docs/img/time-and-space.jpg) |
+
+![The sleeper under the crater](docs/img/the-sleeper-under-the-crater.jpg)
+
+## What it is
+
+- **Drawn, not loaded.** Each scene is a program that lays down wax-crayon and ballpoint strokes on WebGL paper while
+  you watch. There are no sprites and no pictures.
+- **One long zoom.** Every scene has a round window into the next one. Scroll, drag or press ↓ ↑ to travel.
+- **Music made on the spot.** `src/sound.js` plays pads, bass and a music-box melody with Web Audio, in one key, and
+  changes mood with each scene. Roars, thunder and chimes sit on top. It starts on your first click or key press.
+- **The story.** `src/lore.js` holds a short note for each scene, shown in the card above the bottom bar.
+
+## Run it
+
+```bash
+PORT=5314 node tools/serve.mjs
+```
+
+Then open <http://127.0.0.1:5314>. It is plain ES modules: no build step and no dependencies.
+
+## The 42 scenes
+
+<details>
+<summary>Show the full list</summary>
 
 | # | scene | where | mood |
 | --- | --- | --- | --- |
@@ -48,37 +81,39 @@ Nothing is an image: every stroke is made by code.
 | 41 | Crowd favorites | Today · a stadium | clash |
 | 42 | Your turn | Today | meadow |
 
-Each scene's story and how its Pokémon relate is in `src/lore.js`, shown in the card above the bottom bar (the speech-bubble button hides it).
+</details>
 
-Sound is synthesized live with Web Audio in `src/sound.js` (no audio files): each scene sets a `mood` that picks its
-drone, noise bed, drum pulse and effects (roar, thunder, zap, chime, chirp). It starts on the first click or key press;
-the Sound button turns it off.
+## Project layout
 
-## Run it
+| path | what is in it |
+| --- | --- |
+| `src/scenes/` | one file per scene: the setting, the window to the next scene, the live effects |
+| `src/kit/mon-*.js` | the Pokémon, each one a small drawing function |
+| `src/engine/` | the paper, ink, crayon shaders and the zoom stage |
+| `src/sound.js` | the music and sound effects |
+| `src/lore.js` | the story text |
+| `tools/` | local server, screenshots and the video recorder |
+
+## Screenshots and video
+
+Both tools need Google Chrome; the video also needs ffmpeg.
 
 ```bash
-PORT=5314 node tools/serve.mjs
+# one still
+node tools/shot.mjs --size 1920x1080 --dpr 2 --out out/still.png --shot "pos=19,time=3,intro=1"
+
+# the full tour with sound, 60 fps (about 15 minutes)
+node tools/film.mjs --fps=60 --per=2 --size=1920x1080 --crf=16 --url=pokecrayon.vercel.app --out=out/master.mp4
 ```
 
-then open <http://127.0.0.1:5314>. Scroll, drag or press ↓ ↑ to travel.
+`pos` is the scene number minus one. The video's soundtrack is the site's own music, rendered along the same camera
+path. `tools/frame.html` is the page a vertical cut sits in.
 
-Proof a scene: `node tools/shot.mjs --query "only=mew&solo=1" --size 1200x700 --out out/mew.png --shot "pos=0,time=3"`
+## Credits
 
-## Credit and limits
+Made with Claude Fable 5.2.
 
-- Unofficial fan work. Pokémon and all its characters belong to Nintendo, Game Freak, Creatures and The Pokémon
-  Company. Keep it personal: do not sell it or present it as official.
-- The engine (`src/engine/`, `src/kit/paint.js`, `src/kit/palette.js`, `src/kit/plants.js`, `src/app.js`,
-  `src/style.css`, `tools/`) is from [kevintngo/dino-zoom](https://github.com/kevintngo/dino-zoom) by Kevin Ngo, which
-  has no license file: ask the author before publishing or redistributing it.
-- The scenes (`src/scenes/`), `src/kit/mon*.js`, `src/kit/space.js` and `src/sound.js` are new.
+## Fan work
 
-## Video
-
-`film/tour.mp4` is an 84-second fly-through of all 42 scenes (1920x1080, 2 seconds per scene) with the chiptune theme.
-
-    node tools/film.mjs --per=2 --size=1920x1080 --dpr=2 --crf=18 --out=out/master4k.mp4
-
-records a silent 4K master (needs Google Chrome and ffmpeg; about 25 minutes and 1.9 GB). `node tools/theme.mjs`
-writes the theme: an original 25.6-second loop in Game Boy style, synthesized from pulse, triangle and noise waves.
-It also plays on the site when sound is on (`assets/theme.mp3`).
+This is an unofficial fan project, not for sale. Pokémon and all its characters belong to Nintendo, Game Freak,
+Creatures and The Pokémon Company.
